@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#fbeaf1">
+<title>Metas con Intención · Guía 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Luxurious+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbeaf1;--pink:#f7cde0;--pink2:#f9d9e8;--wine:#680b2d;--wine2:#781238;--ink:#491024;--paper:#fffdfd;--grey:#ddd9dc;--serif:'Instrument Serif',Georgia,serif;--script:'Luxurious Script',cursive;--sans:'Instrument Sans',Arial,sans-serif;--board:min(100vw,100svh)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:var(--sans);color:var(--wine)}html{scroll-behavior:smooth}body{overflow-x:hidden;background:var(--bg);background-image:radial-gradient(#e7c4d3 2px,transparent 2.5px);background-size:44px 44px}
+.scroll-track{height:410svh}.book-stage{position:fixed;inset:0;display:grid;place-items:center;perspective:2200px;overflow:hidden}.stage-glow{position:absolute;width:min(110vw,110svh);aspect-ratio:1;background:radial-gradient(ellipse,#fff8fb99 0 45%,transparent 72%);pointer-events:none}.book{width:var(--board);height:var(--board);position:relative;transform-style:preserve-3d;filter:drop-shadow(0 18px 24px #5f153022)}.book::before{content:"";position:absolute;z-index:0;left:-1.4%;top:.5%;bottom:.5%;width:2.4%;border-radius:6px 0 0 6px;background:linear-gradient(90deg,#650d2d,#a33a5f 55%,#e8c6d3);box-shadow:inset 4px 0 5px #42071966}.book::after{content:"";position:absolute;z-index:0;right:-.7%;top:.8%;bottom:.8%;width:.9%;background:repeating-linear-gradient(0deg,#fffdfd 0 2px,#eadde3 2px 3px);box-shadow:3px 2px 5px #42132624}.page{position:absolute;inset:0;overflow:hidden;transform-origin:left center;transform-style:preserve-3d;backface-visibility:hidden;background-color:var(--bg);background-image:radial-gradient(#e7c4d3 2px,transparent 2.5px);background-size:2.75% 2.75%;will-change:transform;box-shadow:inset -2px 0 8px #81183b12,inset -8px 0 22px rgba(55,8,30,var(--turn-shadow,0))}.page::before{content:"";position:absolute;z-index:4;right:0;top:0;bottom:0;width:.55%;background:linear-gradient(90deg,transparent,#fff9,#d7c0cb)}.page::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#59132c18,transparent 3%,transparent 96%,#59132c13);opacity:.5}.page-face{position:absolute;inset:0;backface-visibility:hidden}.page-back{transform:rotateY(180deg);background:linear-gradient(90deg,#f0dfe6,#fffdfd 8%,#fffafc 100%)}
+.pill{display:inline-flex;align-items:center;justify-content:center;background:var(--pink);color:var(--wine);border-radius:99px;font-size:clamp(10px,1.7cqw,27px);font-weight:600;letter-spacing:.08em;white-space:nowrap}.page1,.page2,.page3{container-type:inline-size}
+/* PAGE 1 — faithful to reference 1 */
+.page1 .top{position:absolute;top:4.8%;left:50%;transform:translateX(-50%);height:5%;width:40%;font-size:2.2cqw;letter-spacing:.08em}.cover{position:absolute;left:21.8%;top:14.1%;width:56.5%;height:73.1%;border-radius:1.5% 1.5% 2.2% 2.2%;overflow:hidden;background:repeating-linear-gradient(90deg,#f9d9f0 0 7.7%,#f2caea 7.7% 15.4%);box-shadow:0 1.2cqw 2.1cqw #5b18352b,inset 0 0 0 1px #fff8}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,#fff3 0%,transparent 35%,#fff2 100%);pointer-events:none}.cover-kicker{position:absolute;top:6.1%;left:0;width:100%;text-align:center;font:500 max(1.9cqw,9px)/1.2 var(--sans);letter-spacing:.025em}.cover-title{position:absolute;left:4%;top:22.5%;width:92%;height:47%;color:#51091e;display:flex;flex-direction:column;flex-wrap:nowrap;align-content:center;align-items:center;justify-content:center;line-height:1;letter-spacing:-.05em}.title-line{width:100%;display:flex;align-items:baseline;justify-content:center;flex-wrap:nowrap;white-space:nowrap;line-height:1;column-gap:1.1cqw}.metas{font:600 11.4cqw/.92 var(--serif);letter-spacing:-.06em;white-space:nowrap;-webkit-text-stroke:.035em currentColor;text-shadow:0 0 .16px currentColor}.con{font:500 6.6cqw/.9 var(--serif);letter-spacing:-.06em;margin-left:0;transform:translateY(-.2em);white-space:nowrap;-webkit-text-stroke:.012em currentColor}.intencion{display:block;width:100%;text-align:center;font:700 14.7cqw/1.18 var(--script);letter-spacing:-.035em;white-space:nowrap;margin-top:-.18em;transform:scaleX(.82);-webkit-text-stroke:.012em currentColor}.cover-author{position:absolute;bottom:7.2%;left:0;width:100%;text-align:center;font-size:max(1.6cqw,8px);font-weight:500;line-height:1.6}.cover-author span{display:block;margin-top:.7em}.bottom-cta{position:absolute;top:91.4%;left:50%;transform:translateX(-50%);height:4.9%;min-width:44%;padding:0 2.3%;background:var(--wine);color:white;border-radius:99px;display:flex;align-items:center;justify-content:center;font-size:max(2.05cqw,10px);font-weight:700;letter-spacing:.1em;white-space:nowrap}
+/* PAGE 2 — center ebook with two angled gift sheets */
+.page2 .top{position:absolute;top:5.1%;left:50%;transform:translateX(-50%);height:5.2%;width:44%;font-size:max(2.05cqw,10px);font-weight:700;letter-spacing:.08em}.gift-sheet{position:absolute;top:24.5%;width:35%;height:53%;border-radius:1.8%;background:#fff;box-shadow:0 1.1cqw 2cqw #4b173022;padding:5% 4%;overflow:hidden;color:#6d1740}.gift-sheet.left{left:8%;transform:rotate(7deg)}.gift-sheet.right{right:8%;transform:rotate(-7deg)}.sheet-brand{text-align:center;font:italic 600 max(3.3cqw,10px)/.95 var(--serif);margin-bottom:4%;-webkit-text-stroke:.018em currentColor}.sheet-tiny{font-size:max(1.1cqw,8px);font-weight:500;text-align:center;color:#755c68}.calendar-head{height:7%;margin-top:6%;background:#f5cbe0;border-radius:4px 4px 0 0;display:grid;grid-template-columns:repeat(7,1fr);align-items:center;text-align:center;font-size:max(.9cqw,7px);font-weight:600}.calendar{height:43%;border:1.5px solid #deb9cb;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(5,1fr)}.calendar i{border-right:1px solid #e7d7df;border-bottom:1px solid #e7d7df}.mini-blocks{display:grid;grid-template-columns:1fr 1fr;gap:3%;margin-top:6%}.mini-block{height:8cqw;min-height:0;border:1.5px solid #e8c6d8;border-radius:4px;padding:3%;font-size:max(.95cqw,7px)}.mini-block strong{font-size:max(.9cqw,7px);font-weight:600}.vision-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;height:69%;margin-top:9%}.vision-grid i{border:1.5px solid #e8bad0;background:#fbe9f2;border-radius:5px}.gift-sheet.right .vision-grid i:nth-child(2),.gift-sheet.right .vision-grid i:nth-child(5){background:#f8d8e7}.center-cover{position:absolute;z-index:2;left:25.5%;top:18.3%;width:49%;height:63%;border-radius:1.7%;overflow:hidden;background:repeating-linear-gradient(90deg,#f9d9f0 0 7.7%,#f2caea 7.7% 15.4%);box-shadow:0 1.2cqw 2.2cqw #54133240}.center-cover .cover-kicker{font-size:max(1.4cqw,8px)}.center-cover .cover-title{left:7%;top:28%;width:87%;height:40%}.center-cover .metas{font-size:9.4cqw}.center-cover .con{font-size:6.4cqw}.center-cover .intencion{font-size:9.8cqw}.center-cover .cover-author{font-size:max(1.4cqw,8px)}.gift-labels{position:absolute;top:85.2%;left:0;width:100%;display:grid;justify-items:center;gap:.8%;color:white;font-size:max(1.86cqw,9px);font-weight:700;letter-spacing:.105em}.gift-labels span{background:var(--wine);height:3.8cqw;min-height:20px;border-radius:99px;padding:0 3%;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+/* PAGE 3 — gifts, two recreated printable pages */
+.page3 h2{position:absolute;top:4.1%;left:0;width:100%;text-align:center;margin:0;font:600 6.2cqw/1.1 var(--serif);letter-spacing:-.045em;color:#570d27;-webkit-text-stroke:.016em currentColor}.printable{position:absolute;top:22%;height:51%;width:42%;border-radius:1.6%;background:#fff;box-shadow:0 1cqw 2cqw #5413322e;padding:3.4%;color:#4c3b43}.printable.board{left:8%;transform:rotate(3deg)}.printable.planner{right:8%;transform:rotate(-3deg)}.print-head{text-align:center;font:italic 600 4.8cqw/.95 var(--serif);color:#620d30;margin-bottom:1%;-webkit-text-stroke:.018em currentColor}.print-head small{display:block;font:600 max(1.05cqw,7px)/1.2 var(--sans);letter-spacing:.12em;margin-bottom:.8em;-webkit-text-stroke:0}.print-sub{text-align:center;font-size:max(1.12cqw,7px);font-weight:500;color:#55444a;margin-bottom:2.5%}.vision-cells{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2%;height:66%}.vision-cell{position:relative;background:#fcecf3;border:1.5px solid #edc9d9;border-radius:4px;display:grid;place-items:center;font-size:max(.9cqw,7px);font-weight:500;color:#71344c}.vision-cell:before{content:attr(data-label);position:absolute;top:5%;left:5%;font-size:max(.72cqw,6px);font-weight:600;color:#752347}.vision-cell:nth-child(5){background:#f8dce9}.vision-cell:nth-child(5)::after{content:'Yo en el 2027';font:700 2.15cqw/1.15 var(--script);color:#650d31}.board-bottom{display:grid;grid-template-columns:1fr 1fr;gap:2%;margin-top:3%;height:14%}.board-bottom span{border:1.5px solid #e8cad8;border-radius:4px;padding:2%;font-size:max(.75cqw,6px);font-weight:600}.month-grid{height:43%;margin-top:4%}.month-grid .calendar-head{margin:0;height:10%;font-size:max(.73cqw,6px)}.month-grid .calendar{height:90%}.planner-lower{display:grid;grid-template-columns:1fr 1fr;gap:2%;margin-top:3%;height:39%}.planner-lower div{border:1.5px solid #e8cad8;border-radius:5px;padding:3%;font-size:max(.8cqw,6px);position:relative}.planner-lower div b{font-weight:600}.planner-lower div i{display:block;height:13%;border-bottom:1px solid #e5d9df}.reward-captions{position:absolute;top:75.5%;left:0;width:100%;display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:4%;padding:0 5%}.reward{display:grid;justify-items:center}.reward .pill{height:4.7cqw;padding:0 9%;font-size:max(1.85cqw,9px);letter-spacing:.08em}.reward h3{font:600 3.35cqw/1.1 var(--serif);margin:2.5% 0 1%;white-space:nowrap;-webkit-text-stroke:.014em currentColor}.reward p{font-size:max(1.75cqw,8px);font-weight:500;margin:0;white-space:nowrap}
+.write-mask{position:fixed;z-index:10;inset:0;pointer-events:none;background:var(--bg);transform-origin:right center;animation:write-away 1.4s cubic-bezier(.76,0,.24,1) .3s forwards}.write-mask:before{content:"";position:absolute;inset:0;background:radial-gradient(#e7c4d3 2px,transparent 2.5px);background-size:44px 44px}@keyframes write-away{0%{transform:scaleX(1)}100%{transform:scaleX(0)}}.glyph{display:inline-block;opacity:0;clip-path:inset(0 100% 0 0);animation:glyph-write .5s cubic-bezier(.2,.7,.3,1) forwards}.glyph.space{width:.24em}@keyframes glyph-write{to{opacity:1;clip-path:inset(0 0 0 0)}}
+@keyframes paper-enter{from{opacity:0;translate:0 34px;scale:.94}to{opacity:1;translate:0 0;scale:1}}@keyframes ink-enter{from{opacity:0;clip-path:inset(0 100% 0 0);translate:-.025em .08em}to{opacity:1;clip-path:inset(0);translate:0 0}}@keyframes print-enter{from{opacity:0;translate:0 34px;scale:.965}to{opacity:1;translate:0 0;scale:1}}.page2.entered .top,.page3.entered h2{animation:ink-enter .85s cubic-bezier(.22,.72,.25,1) both}.page2.entered .gift-sheet.left{animation:paper-enter .82s .08s cubic-bezier(.18,.86,.25,1) both}.page2.entered .gift-sheet.right{animation:paper-enter .86s .18s cubic-bezier(.18,.86,.25,1) both}.page2.entered .center-cover{animation:paper-enter .9s .27s cubic-bezier(.18,.86,.25,1) both}.page2.entered .gift-sheet.left .sheet-brand,.page2.entered .gift-sheet.right .sheet-brand{animation:ink-enter .72s .48s cubic-bezier(.22,.72,.25,1) both}.page2.entered .gift-labels span:first-child{animation:ink-enter .65s .53s cubic-bezier(.22,.72,.25,1) both}.page2.entered .gift-labels span:last-child{animation:ink-enter .65s .69s cubic-bezier(.22,.72,.25,1) both}.page2.entered .center-cover .cover-title{animation:ink-enter .8s .65s cubic-bezier(.22,.72,.25,1) both}.page3.entered .printable.board{animation:print-enter .9s .08s cubic-bezier(.18,.86,.25,1) both}.page3.entered .printable.planner{animation:print-enter .9s .18s cubic-bezier(.18,.86,.25,1) both}.page3.entered .print-head{animation:ink-enter .72s .36s cubic-bezier(.22,.72,.25,1) both}.page3.entered .vision-cells,.page3.entered .month-grid,.page3.entered .planner-lower{animation:ink-enter .82s .4s cubic-bezier(.22,.72,.25,1) both}.page3.entered .reward:first-child{animation:ink-enter .7s .5s cubic-bezier(.22,.72,.25,1) both}.page3.entered .reward:last-child{animation:ink-enter .7s .64s cubic-bezier(.22,.72,.25,1) both}
+@media(max-width:600px){.book-stage{perspective:1500px}.page{background-size:3.4% 3.4%}.page1 .top{font-size:2.6cqw;width:46%}.cover{left:16%;width:68%;height:72%}.cover-title{top:29%}.bottom-cta{font-size:2.15cqw;min-width:55%}.page2 .top{font-size:2.35cqw;width:51%}.gift-sheet{top:30%;height:42%;width:38%;padding:4% 3%}.gift-sheet.left{left:2%}.gift-sheet.right{right:2%}.center-cover{left:25%;width:50%;top:23%;height:58%}.gift-labels{top:84%;font-size:1.8cqw}.gift-labels span{height:4.5cqw}.page3 h2{font-size:6cqw;top:5%}.printable{top:22%;height:45%;width:45%;padding:3%}.printable.board{left:3%}.printable.planner{right:3%}.reward-captions{top:70%;padding:0 2%;gap:1%}.reward h3{font-size:3cqw}.reward p{font-size:1.45cqw}.reward .pill{font-size:1.8cqw;height:5.4cqw}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.write-mask{display:none}.glyph{opacity:1;clip-path:none}}
+</style>
+<style>
+/* Tipografía reforzada y fiel a la portada */
+.metas{ -webkit-text-stroke:.052em currentColor; text-shadow:0 0 .25px currentColor }
+.con{font-weight:600;-webkit-text-stroke:.025em currentColor}
+.intencion{font-size:13.8cqw;line-height:1.08;letter-spacing:-.02em;transform:none;-webkit-text-stroke:.03em currentColor;text-shadow:0 0 .35px currentColor}
+.center-cover .intencion{font-size:9.2cqw}
+.page3 h2,.page3 .print-head,.gift-sheet .sheet-brand,.reward h3{-webkit-text-stroke:.03em currentColor;text-shadow:0 0 .2px currentColor}
+.gift-sheet .sheet-tiny{font-size:max(1.35cqw,8.5px);font-weight:600;line-height:1.1}
+.gift-sheet .calendar-head{font-size:max(1.05cqw,8px);font-weight:700}
+.gift-sheet .mini-block,.gift-sheet .mini-block strong{font-size:max(1.05cqw,8px);line-height:1.1}
+.page3 .print-sub{font-size:max(1.35cqw,8.5px);font-weight:600;line-height:1.12}
+.page3 .vision-cell{font-size:max(1.1cqw,8px);font-weight:600;line-height:1.08;border-width:1.8px}
+.page3 .vision-cell:before{font-size:max(1cqw,7.5px);font-weight:700;line-height:1.05}
+.page3 .board-bottom span{font-size:max(1cqw,8px);font-weight:700;line-height:1.12;border-width:1.8px}
+.page3 .vision-cells{height:57%}.page3 .board-bottom{height:12%;margin-top:2%}.page3 .month-grid{height:36%;margin-top:3%}.page3 .month-grid .calendar-head{height:18%;font-size:max(.95cqw,6px);font-weight:700;line-height:.95}.page3 .month-grid .calendar-head i{font-style:normal;white-space:normal;overflow-wrap:anywhere;letter-spacing:-.04em}.page3 .month-grid .calendar{height:82%}.page3 .planner-lower{height:32%;margin-top:2%}.page3 .planner-lower>div{padding:2%}.page3 .planner-lower div i{height:11%}.reward-captions{padding:0 3%;gap:2%}.reward h3{font-size:3cqw;letter-spacing:-.035em}.reward p{font-size:max(1.6cqw,8px);letter-spacing:-.015em}
+.page3 .planner-lower>div{font-size:max(1.05cqw,8px);font-weight:600;line-height:1.1;border-width:1.8px}
+.page3 .planner-lower div i{border-bottom-width:1.5px}
+@keyframes cell-enter{from{opacity:0;translate:0 8px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes pop-enter{from{opacity:0;translate:0 12px;scale:.92}to{opacity:1;translate:0 0;scale:1}}
+@keyframes line-enter{from{transform:scaleX(0);opacity:.25}to{transform:scaleX(1);opacity:1}}
+.page2.entered .gift-sheet .sheet-tiny{animation:ink-enter .72s .42s cubic-bezier(.22,.72,.25,1) both}
+.page2.entered .gift-sheet.left .calendar-head i{animation:cell-enter .32s calc(.48s + var(--order)*.025s) both}
+.page2.entered .gift-sheet.left .calendar i{animation:cell-enter .3s calc(.58s + var(--order)*.01s) both}
+.page2.entered .gift-sheet.right .vision-grid>i{animation:cell-enter .42s calc(.52s + var(--order)*.045s) both}
+.page2.entered .gift-sheet.left .mini-block{animation:pop-enter .5s calc(.78s + var(--order)*.13s) both}
+.page3.entered .print-sub,.page3.entered .planner>.sheet-tiny{animation:ink-enter .68s .38s cubic-bezier(.22,.72,.25,1) both}
+.page3.entered .vision-cells,.page3.entered .month-grid,.page3.entered .planner-lower{animation:none}
+.page3.entered .vision-cell{animation:cell-enter .46s calc(.38s + var(--order)*.055s) both}
+.page3.entered .month-grid .calendar-head i{animation:cell-enter .32s calc(.46s + var(--order)*.025s) both}
+.page3.entered .month-grid .calendar i{animation:cell-enter .3s calc(.58s + var(--order)*.012s) both}
+.page3.entered .planner-lower>div{animation:pop-enter .52s calc(.48s + var(--order)*.09s) both}
+.page3.entered .planner-lower i{animation:line-enter .38s calc(.82s + var(--line-order)*.055s) both}
+.page3.entered .board-bottom span{animation:pop-enter .46s .75s cubic-bezier(.18,.86,.25,1) both}
+.page3.entered .board-bottom span:last-child{animation-delay:.9s}
+@media(prefers-reduced-motion:reduce){.page2.entered .gift-sheet *, .page3.entered .page-front *{animation:none!important}}
+</style>
+
+<style>
+/* Fidelidad tipográfica y reconstrucción de las hojas */
+.page1 .metas,.center-cover .metas{font-family:var(--serif);font-weight:400;-webkit-text-stroke:0!important;text-shadow:none!important}
+.page1 .con,.center-cover .con{font-family:var(--serif);font-weight:400;font-style:italic;-webkit-text-stroke:0!important}
+.page1 .intencion{font-family:var(--script);font-size:15.8cqw;line-height:.82;letter-spacing:-.025em;transform:none;-webkit-text-stroke:0!important;text-shadow:none!important}
+.center-cover .metas{font-size:9.5cqw}.center-cover .con{font-size:6.6cqw}.center-cover .intencion{font-size:10.8cqw;transform:none}
+.page2 .gift-sheet{top:23.5%;width:45%;height:54%;padding:3.2% 3.4%}.page2 .gift-sheet.left{left:2.8%}.page2 .gift-sheet.right{right:2.8%}
+.page2 .sheet-brand{font:italic 400 4.4cqw/.86 var(--serif);color:#651137;margin-bottom:1.5%}.page2 .sheet-brand em{display:block;font:400 5.7cqw/.78 var(--script);margin-top:-.26em}
+.page2 .sheet-fields,.page3 .planner-fields{display:flex;justify-content:space-between;align-items:center;gap:4%;margin:1.5% 1% 2%;font:500 max(.85cqw,5px)/1 var(--sans);color:#51474b}
+.page2 .sheet-fields span,.page3 .planner-fields span{display:flex;align-items:center;gap:.35em;white-space:nowrap}
+.page2 .sheet-fields i,.page3 .planner-fields i{display:inline-block;border-bottom:1px solid #8d7c83;flex:1;min-width:2em}
+.page2 .gift-sheet.left .calendar-head{height:7%;margin-top:2%}.page2 .gift-sheet.left .calendar{height:42%}
+.page2 .gift-sheet.left .mini-blocks{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2%;height:30%;margin-top:2%}
+.page2 .gift-sheet.left .mini-block{height:auto;border:1px solid #e8c6d8;border-radius:4px;padding:2.5%;font-size:max(.85cqw,6px);background:#fffdfd}
+.page2 .gift-sheet.left .mini-block:last-child{grid-column:1/-1}
+.page2 .mini-lines{height:58%;margin-top:3%;background:repeating-linear-gradient(to bottom,transparent 0 calc(22% - 1px),#ded6da calc(22% - 1px) 22%)}
+.page2 .gift-sheet.right .sheet-tiny{font-size:max(.86cqw,6px);line-height:1.15}.page2 .gift-sheet.right .vision-grid{height:77%;margin-top:2%;gap:1.4%}
+.page2 .gift-sheet.right .vision-grid i:before{content:attr(data-icon);font:normal max(1.4cqw,8px)/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.page2 .gift-sheet.right .vision-grid i:after{content:attr(data-label);font:600 max(.56cqw,5px)/1 var(--sans);max-width:78%;white-space:nowrap}
+.page3 h2{font-family:var(--serif);font-weight:400;letter-spacing:-.035em}
+.page3 .printable{top:21.7%;height:53.2%;width:43%;padding:2.35%;border-radius:1.4%;background-color:#fff;background-image:radial-gradient(#e9dce2 1.1px,transparent 1.55px);background-size:2.6% 2.6%;box-shadow:0 1cqw 2cqw #5413322e}
+.page3 .printable.board{left:6.3%;transform:rotate(3.8deg)}.page3 .printable.planner{right:6.3%;transform:rotate(-3.8deg)}
+.page3 .print-head{font:400 5.3cqw/.88 var(--serif);font-style:italic;color:#620d30;text-align:center;margin:0 auto .8%}
+.page3 .print-head small,.page3 .planner-brand small{display:block;font:500 max(1cqw,6px)/1.2 var(--sans);letter-spacing:.1em;margin-bottom:.45em;color:#5b4850}
+.page3 .print-head .serif-title{font:italic 400 5.4cqw/.9 var(--serif);white-space:nowrap}
+.page3 .print-sub{font:500 max(.9cqw,6px)/1.15 var(--sans);text-align:center;color:#55444a;margin:1% 0 2%}
+.page3 .vision-cells{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:1.7%;height:62%;margin-top:2%}
+.page3 .vision-cell{display:block;position:relative;overflow:hidden;background:#fae7f0;border:1px solid #eac5d6;border-radius:4px;color:#71344c}
+.page3 .vision-cell:nth-child(5){background:#f7dce8}.page3 .vision-cell:before,.page3 .vision-cell:after{content:none!important}
+.page3 .cell-icon{position:absolute;top:2%;left:3%;font:normal max(1.35cqw,8px)/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.page3 .cell-label{position:absolute;top:3%;right:2.5%;max-width:82%;padding:.5% 2.2%;background:#f4cde0;border-radius:99px;font:600 max(.6cqw,5px)/1.1 var(--sans);text-transform:uppercase;color:#672744;white-space:nowrap}
+.page3 .cell-placeholder{position:absolute;left:7%;right:7%;top:43%;transform:translateY(-50%);text-align:center;font:400 max(.83cqw,5.5px)/1.2 var(--sans);color:#695b61}
+.page3 .cell-intention{position:absolute;left:4%;bottom:9%;font:italic 400 max(.88cqw,5.5px)/1 var(--serif);color:#5c263e}.page3 .cell-line{position:absolute;left:4%;right:4%;bottom:7%;height:1px;background:#7d6871}
+.page3 .center-name{position:absolute;top:34%;left:0;right:0;text-align:center;font:400 4.1cqw/.78 var(--script);color:#5f1535;white-space:nowrap;z-index:2}
+.page3 .photo-hint{position:absolute;left:17%;right:17%;top:54%;text-align:center;padding:2% 1%;background:#fcecf3;border:1px dashed #d7a9bd;border-radius:3px;font:600 max(.68cqw,5px)/1 var(--sans);letter-spacing:.04em;color:#6a4052}
+.page3 .deco-star,.page3 .deco-heart{position:absolute;z-index:3;font:normal max(1.65cqw,9px)/1 "Segoe UI Emoji","Apple Color Emoji",sans-serif}
+.page3 .deco-star{left:-2%;top:50%;transform:rotate(-18deg)}.page3 .deco-heart{right:-1%;bottom:14%;transform:rotate(9deg)}
+.page3 .mantra-phrase{position:absolute;top:40%;left:6%;right:5%;text-align:right;font:400 1.7cqw/1 var(--script);color:#682545}
+.page3 .board-bottom{display:grid;grid-template-columns:1fr 1.05fr;gap:2%;height:10%;margin-top:2%}
+.page3 .goal-box,.page3 .review-box{position:relative;border:1px solid #e8cad8;border-radius:4px;padding:2.2%;background:#fff9}
+.page3 .box-label{font:500 max(.76cqw,5px)/1.15 var(--sans);color:#51474b}
+.page3 .goal-write{height:55%;margin-top:2%;background:repeating-linear-gradient(to bottom,transparent 0 calc(55% - 1px),#e3d9de calc(55% - 1px) 55%)}
+.page3 .review-months{display:grid;grid-template-columns:1fr 1fr;gap:4% 2%;margin-top:2%;font:500 max(.68cqw,4.8px)/1.1 var(--sans);color:#5c5055}
+.page3 .review-months span{display:flex;align-items:center;gap:4%}.page3 .review-months i{width:.8em;height:.8em;border:1px solid #d9a8bd;display:inline-block;flex:none}
+.page3 .planner-brand{text-align:center;color:#5d1031;line-height:.75;margin:0 auto 1%;height:13%}
+.page3 .planner-brand .monthly{display:block;font:italic 400 5.8cqw/.8 var(--serif);letter-spacing:-.04em}
+.page3 .planner-brand .planner-word{display:block;font:400 6.2cqw/.65 var(--script);margin-top:-.2em}
+.page3 .planner-fields i{width:10cqw}.page3 .planner-fields span:last-child i{width:7cqw}
+.page3 .month-grid{height:42%;margin-top:2%}.page3 .month-grid .calendar-head{height:16%;margin:0;border-radius:2px;font-size:max(.72cqw,5.5px);letter-spacing:-.035em;line-height:.95;overflow:hidden}
+.page3 .month-grid .calendar-head i{font-style:normal;white-space:normal;overflow-wrap:anywhere;text-align:center}
+.page3 .month-grid .calendar{height:84%;border-color:#d4b6c3}
+.page3 .month-grid .calendar i:before{right:7%;top:8%;width:8%;border-color:#d1a0b5}.page3 .month-grid .calendar i:after{top:56%;height:1px;box-shadow:0 4px 0 #e0d6da}
+.page3 .planner-lower{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:.82fr .95fr .88fr;grid-template-areas:"goals todo" "priority todo" "habits notes";gap:1.5%;height:38%;margin-top:2%}
+.page3 .planner-lower>div{position:relative;border:1px solid #e6c7d5;border-radius:4px;background:#fff9;padding:2.2%;overflow:hidden}
+.page3 .planner-lower .goals{grid-area:goals}.page3 .planner-lower .todo{grid-area:todo}.page3 .planner-lower .priority{grid-area:priority}.page3 .planner-lower .habits{grid-area:habits;display:grid;grid-template-columns:1.15fr repeat(7,.4fr);grid-template-rows:18% repeat(4,1fr);align-items:center;gap:1%;font:500 max(.53cqw,4px)/1 var(--sans);color:#60565a}.page3 .planner-lower .notes{grid-area:notes}
+.page3 .planner-box-title{font:500 max(.72cqw,5px)/1.1 var(--sans);color:#51474b}
+.page3 .task-line{height:12%;display:flex;align-items:center;gap:3%;margin-top:1%}.page3 .task-line b{width:.85em;height:.85em;border:1px solid #d9a8bd;flex:none}.page3 .task-line .write-line{height:1px;border-bottom:1px solid #e2dade;flex:1}
+.page3 .priority-line{height:23%;display:flex;align-items:end;gap:3%;border-bottom:1px solid #e2dade;font:italic 400 max(.7cqw,5px)/1 var(--serif);color:#9b8b92}.page3 .priority-line .write-line{flex:1;height:1px;border-bottom:1px solid #ded6da}
+.page3 .habits .planner-box-title{grid-column:1/-1}.page3 .habit-day{font-size:max(.5cqw,4px);text-align:center;font-style:normal}.page3 .habit-name{white-space:nowrap;font-size:max(.48cqw,3.8px)}.page3 .habit-check{width:.8em;height:.8em;border:1px solid #e0b9ca;justify-self:center}
+.page3 .planner-lower i.write-line{display:block;height:1px;border-bottom:1px solid #e2dade;background:transparent}
+.page3 .reward h3{font-family:var(--serif);font-weight:400}.page3 .reward p{font-family:var(--sans);font-weight:500}
+</style>
+
+<style>
+/* Overlap caligráfico idéntico al tratamiento de la portada base */
+.page1 .cover-title{display:block;top:13%;height:62%}
+.page1 .title-line{position:absolute;top:28%;left:0}
+.page1 .con{font-style:normal}
+.page1 .intencion{position:absolute;top:40%;left:-1%;width:102%;margin:0;font-style:normal;font-weight:400;font-size:15.8cqw;line-height:.82;transform:none;z-index:3}
+.center-cover .cover-title{display:block;top:25%;height:46%}
+.center-cover .title-line{position:absolute;top:24%;left:0}
+.center-cover .con{font-style:normal}
+.center-cover .intencion{position:absolute;top:38%;left:-1%;width:102%;margin:0;font-style:normal;font-weight:400;font-size:10.8cqw;line-height:.82;transform:none;z-index:3}
+.page3 .planner-brand .monthly{font-style:normal}
+.page3 .planner-brand{height:12%}
+.page3 .month-grid{height:40%;margin-top:1.3%}
+.page3 .planner-lower{height:35%;margin-top:1.3%}
+.page3 .planner-brand .planner-word{margin-top:-.3em}
+@media(max-width:600px){.page1 .cover-title{top:13%;height:62%}.page1 .intencion{font-size:15cqw}}
+</style>
+
+<style>
+/* Solapamiento en capas: script detrás, letras serif delante */
+.page1 .cover-title{top:13%;height:62%}
+.page1 .title-line{top:24%;z-index:4}
+.page1 .intencion{top:41%;z-index:2}
+.center-cover .cover-title{top:12%;height:62%}
+.center-cover .title-line{top:22%;z-index:4}
+.center-cover .intencion{top:37%;z-index:2}
+.page3 .cell-intention{bottom:13%}
+.page3 .cell-line{bottom:5%}
+.page3 .planner-brand{height:14%;line-height:.7}
+.page3 .planner-brand .monthly{font-size:5.45cqw;line-height:.8}
+.page3 .planner-brand .planner-word{font-size:5.8cqw;line-height:.65}
+.page3 .month-grid{height:39%;margin-top:1%}
+.page3 .planner-lower{height:34%;margin-top:1%}
+</style>
+
+<style>
+.page1 .intencion{top:34.5%}.page1 .title-line{z-index:4}.page1 .intencion{z-index:2}
+.center-cover .intencion{top:30.5%}.center-cover .title-line{z-index:4}.center-cover .intencion{z-index:2}
+.page3 .center-name{font-size:2.35cqw;line-height:.9;left:3%;right:3%;white-space:nowrap}
+.page3 .deco-star,.page3 .deco-heart{font-size:max(1.15cqw,7px)}
+.page3 .planner-brand{height:16%;overflow:visible;line-height:.9}
+.page3 .planner-brand .monthly{font-size:5.05cqw;line-height:.92}
+.page3 .planner-brand .planner-word{font-size:5.35cqw;line-height:.8;margin-top:-.18em}
+.page3 .planner-fields{margin-top:1%;margin-bottom:1%}
+.page3 .month-grid{height:38%;margin-top:.8%}
+.page3 .planner-lower{height:33%;margin-top:1%}
+</style>
+
+<style>
+.page4{container-type:inline-size}
+.page4 .purchase-card{position:absolute;left:10%;top:10%;width:80%;height:80%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4% 5%;border:1px solid #f1d3df;border-radius:2.2%;background:linear-gradient(145deg,#fffdfd,#fff5f9);box-shadow:0 1.4cqw 3cqw #5b18351d;text-align:center;color:#59102f}
+.page4 .summary-kicker{display:inline-flex;align-items:center;justify-content:center;padding:.75% 3%;border-radius:999px;background:#f6cfe0;font:600 max(1.5cqw,8px)/1.2 var(--sans);letter-spacing:.08em}
+.page4 .summary-title{position:relative;width:92%;height:20%;margin:2% 0 0}
+.page4 .summary-serif{position:absolute;left:0;right:0;top:3%;font:400 8.3cqw/.95 var(--serif);color:#590c2b;z-index:3}
+.page4 .summary-script{position:absolute;left:-2%;right:-2%;top:34%;font:400 13.8cqw/.8 var(--script);white-space:nowrap;color:#590c2b;z-index:2}
+.page4 .summary-tagline{margin:1% 0;font:italic 400 2.5cqw/1.1 var(--serif);color:#742246}
+.page4 .summary-copy{max-width:74%;margin:0 auto;font:500 max(2.05cqw,10px)/1.35 var(--sans);color:#503b44}
+.page4 .summary-includes{display:grid;grid-template-columns:repeat(3,1fr);gap:2%;width:94%;margin:4% auto 1%}
+.page4 .summary-includes div{min-height:7.5cqw;padding:5% 3%;border:1px solid #efd0de;border-radius:8px;background:#fbeaf2;display:flex;flex-direction:column;justify-content:center;gap:5%}
+.page4 .summary-includes b{font:600 max(1.65cqw,8px)/1.1 var(--sans);color:#6b173c}
+.page4 .summary-includes span{font:400 max(1.45cqw,7px)/1.15 var(--sans);color:#5f5057}
+.page4 .summary-price{margin-top:1%;font:italic 400 6.8cqw/.95 var(--serif);color:#6b1538}
+.page4 .checkout-button{display:inline-flex;align-items:center;justify-content:center;margin-top:2%;min-height:5.3cqw;padding:0 5%;border:0;border-radius:999px;background:#680b2d;color:#fff;text-decoration:none;font:700 max(1.85cqw,9px)/1.1 var(--sans);letter-spacing:.045em;box-shadow:0 5px 12px #680b2d24;transition:transform .25s ease,box-shadow .25s ease}
+.page4 .checkout-button:hover,.page4 .checkout-button:focus-visible{transform:translateY(-2px);box-shadow:0 9px 16px #680b2d35}
+.page4 .payment-note{margin:1.2% 0 0;font:400 max(1.15cqw,6px)/1.2 var(--sans);color:#806d75}
+.page4 .summary-author{margin:2% 0 0;font:500 max(1.4cqw,7px)/1.2 var(--sans);letter-spacing:.07em;color:#6c2948}
+.page4.entered .purchase-card{animation:paper-enter .9s .08s cubic-bezier(.18,.86,.25,1) both}
+.page4.entered .summary-kicker,.page4.entered .summary-title,.page4.entered .summary-tagline,.page4.entered .summary-copy{animation:ink-enter .72s .28s cubic-bezier(.22,.72,.25,1) both}
+.page4.entered .summary-includes div{animation:pop-enter .5s calc(.42s + var(--order)*.12s) both}
+.page4.entered .summary-price{animation:ink-enter .7s .65s cubic-bezier(.22,.72,.25,1) both}
+.page4.entered .checkout-button{animation:pop-enter .55s .75s cubic-bezier(.18,.86,.25,1) both}
+@media(max-width:600px){.page4 .purchase-card{left:7%;width:86%;padding:4%}.page4 .summary-title{height:19%;width:98%}.page4 .summary-copy{max-width:90%}.page4 .summary-includes{width:98%;gap:1%}.page4 .summary-includes div{min-height:10cqw;padding:4% 2%}.page4 .summary-includes b{font-size:max(1.5cqw,7px)}.page4 .summary-includes span{font-size:max(1.25cqw,6px)}}
+</style>
+
+<style>
+.page3 .planner-brand{height:18%}
+.page3 .planner-brand .monthly{font-size:5cqw}
+.page3 .planner-brand .planner-word{font-size:5cqw}
+.page3 .month-grid{height:37%}
+.page3 .planner-lower{height:32%}
+</style>
+
+<style>
+.page1 .intencion{top:35.5%;font-size:20.2cqw;letter-spacing:0}
+.center-cover .intencion{top:31%;font-size:16.4cqw;letter-spacing:0}
+.write-script{clip-path:inset(0 100% 0 0);animation:script-reveal 1.2s cubic-bezier(.22,.72,.25,1) .85s both}
+@keyframes script-reveal{to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.write-script{clip-path:none!important}}
+</style>
+
+<style>
+.center-cover .intencion{top:34%;font-family:var(--script);font-style:normal;font-weight:400!important;font-size:14.6cqw;letter-spacing:.02em;font-kerning:normal;font-variant-ligatures:common-ligatures;-webkit-text-stroke:0!important;text-shadow:none!important}
+</style>
+
+<style id="mobile-refinement">
+@media (max-width: 600px) {
+  :root { --board: min(100vw, 94svh); }
+  .book-stage { perspective: 1650px; }
+  .page1 .top, .page2 .top { font-size: clamp(9px, 2.55cqw, 12px); }
+  .bottom-cta {
+    height: auto;
+    min-height: clamp(26px, 6.6cqw, 32px);
+    min-width: 58%;
+    padding-inline: 4%;
+    font-size: clamp(9px, 2.45cqw, 11px);
+    letter-spacing: .075em;
+  }
+  .page2 .top { width: 54%; }
+  .gift-labels { top: 84%; font-size: clamp(8px, 1.95cqw, 10px); }
+  .gift-labels span {
+    min-height: 21px;
+    height: clamp(21px, 5.4cqw, 25px);
+    max-width: 94%;
+    padding-inline: 4%;
+  }
+  .page3 h2 {
+    left: 4%;
+    width: 92%;
+    font-size: clamp(19px, 6cqw, 25px);
+    line-height: 1.06;
+  }
+  .print-head small { font-size: clamp(7px, 1.05cqw, 8.5px); }
+  .print-sub { font-size: clamp(7px, 1.2cqw, 9px); }
+  .vision-cell { font-size: clamp(7px, .9cqw, 8px); }
+  .vision-cell:before { font-size: clamp(6.5px, .85cqw, 8px); }
+  .board-bottom span { font-size: clamp(6.5px, .82cqw, 8px); }
+  .month-grid .calendar-head { font-size: clamp(6px, .8cqw, 8px); }
+  .planner-lower div { font-size: clamp(6px, .85cqw, 8px); }
+  .reward h3 { font-size: clamp(14px, 3.2cqw, 17px); }
+  .reward p { font-size: clamp(8px, 1.8cqw, 10px); }
+  .reward .pill {
+    min-height: clamp(22px, 5.7cqw, 28px);
+    height: auto;
+    font-size: clamp(9px, 2cqw, 11px);
+  }
+  .page4 .purchase-card {
+    box-sizing: border-box;
+    left: 5%;
+    top: 5%;
+    width: 90%;
+    height: 90%;
+    padding: 4% 5%;
+    justify-content: space-evenly;
+  }
+  .page4 .summary-kicker { font-size: clamp(9px, 1.8cqw, 10px); }
+  .page4 .summary-title { width: 98%; height: clamp(62px, 20cqw, 78px); margin-top: 1%; }
+  .page4 .summary-copy {
+    max-width: 92%;
+    font-size: clamp(10px, 2.35cqw, 12px);
+    line-height: 1.3;
+  }
+  .page4 .summary-includes { width: 100%; gap: 2%; margin-top: 2.5%; }
+  .page4 .summary-includes div {
+    min-width: 0;
+    min-height: clamp(38px, 11cqw, 48px);
+    padding: 4% 2%;
+    overflow-wrap: anywhere;
+  }
+  .page4 .summary-includes b { font-size: clamp(8px, 1.9cqw, 10px); }
+  .page4 .summary-includes span { font-size: clamp(8px, 1.75cqw, 9px); }
+  .page4 .summary-price { font-size: clamp(24px, 6.8cqw, 30px); }
+  .page4 .checkout-button {
+    min-height: clamp(36px, 10cqw, 42px);
+    margin-top: 1%;
+    padding-inline: 7%;
+    font-size: clamp(10px, 2.75cqw, 12px);
+  }
+  .page4 .payment-note { font-size: clamp(8px, 1.3cqw, 9px); }
+  .page4 .summary-author { font-size: clamp(8px, 1.55cqw, 9px); }
+}
+@media (max-width: 380px) {
+  .page4 .purchase-card { left: 4%; top: 4%; width: 92%; height: 92%; padding: 3.5% 4%; }
+  .page4 .summary-title { height: 60px; }
+  .page4 .summary-includes div { min-height: 36px; }
+}
+@media (max-width: 600px) and (orientation: landscape) {
+  :root { --board: min(94vw, 90svh); }
+}
+</style>
+
+<style id="mobile-fullscreen">
+@media (max-width: 600px) and (orientation: portrait) {
+  .book-stage { perspective: 1800px; }
+  .book { width: 100vw; height: 100dvh; filter: none; }
+  .page {
+    background-size: clamp(14px, 3.4vw, 18px) clamp(14px, 3.4vw, 18px);
+    box-shadow: inset -2px 0 8px #81183b12, inset -8px 0 22px rgba(55,8,30,var(--turn-shadow,0));
+  }
+  .page1 .cover { left: 7%; top: 12%; width: 86%; height: 64%; }
+  .page1 .bottom-cta {
+    top: 82%;
+    min-width: 72%;
+    min-height: clamp(40px, 5svh, 50px);
+    font-size: clamp(10px, 2.7vw, 12px);
+  }
+  .page2 .top { top: 3.8%; width: 70%; }
+  .page2 .gift-sheet { top: 60%; width: 45%; height: 25%; padding: 3.5% 2.5%; }
+  .page2 .gift-sheet.left { left: 2.5%; transform: rotate(2deg); }
+  .page2 .gift-sheet.right { right: 2.5%; transform: rotate(-2deg); }
+  .page2 .center-cover { left: 18%; top: 12%; width: 64%; height: 46%; }
+  .page2 .center-cover .metas { font-size: 11.5cqw; }
+  .page2 .center-cover .con { font-size: 7.2cqw; }
+  .page2 .center-cover .intencion {
+    top: 34%;
+    font-size: 14.6cqw;
+    letter-spacing: .01em;
+    font-weight: 400!important;
+    -webkit-text-stroke: 0!important;
+    text-shadow: none!important;
+  }
+  .page2 .gift-labels { top: 87%; gap: .6%; }
+  .page3 h2 { top: 3.6%; font-size: clamp(20px, 6cqw, 28px); }
+  .page3 .printable { left: 6%; right: auto; width: 88%; height: 32%; padding: 2.7%; }
+  .page3 .printable.board { top: 11.5%; transform: rotate(.7deg); }
+  .page3 .printable.planner { top: 45.5%; transform: rotate(-.7deg); }
+  .page3 .reward-captions { top: 80%; padding: 0 4%; gap: 2%; }
+  .page4 .purchase-card {
+    left: 5%;
+    top: 4%;
+    width: 90%;
+    height: 92%;
+    padding: 5% 6%;
+    justify-content: space-evenly;
+  }
+  .page4 .summary-title { height: clamp(68px, 18cqw, 82px); }
+  .page4 .summary-copy { max-width: 94%; font-size: clamp(11px, 2.6vw, 13px); }
+  .page4 .summary-includes { width: 100%; gap: 2%; }
+  .page4 .summary-includes div { min-height: clamp(50px, 12cqw, 58px); }
+  .page4 .summary-price { font-size: clamp(27px, 6.8cqw, 32px); }
+  .page4 .checkout-button { min-height: clamp(44px, 5svh, 52px); font-size: clamp(11px, 2.8vw, 13px); }
+}
+@media (max-width: 380px) and (orientation: portrait) {
+  .page2 .center-cover { left: 16%; width: 68%; }
+  .page2 .gift-sheet { width: 46%; }
+  .page2 .gift-sheet.left { left: 1.5%; }
+  .page2 .gift-sheet.right { right: 1.5%; }
+  .page3 .printable { left: 4%; width: 92%; }
+  .page4 .purchase-card { left: 4%; width: 92%; padding-inline: 4%; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .book-stage { perspective: 1700px; }
+  .book { width: 100vw; height: 100svh; filter: none; }
+  .page { background-size: clamp(14px, 2.2vw, 18px) clamp(14px, 2.2vw, 18px); }
+  .page1 .cover { left: 33%; top: 8%; width: 34%; height: 80%; }
+  .page1 .cover-title { top: 15%; height: 66%; }
+  .page1 .intencion { font-size: 10cqw; }
+  .page1 .bottom-cta { top: 89%; min-height: 36px; min-width: 58%; font-size: 11px; }
+  .page2 .gift-sheet { top: 22%; width: 34%; height: 56%; padding: 3% 2.5%; }
+  .page2 .gift-sheet.left { left: 3%; }
+  .page2 .gift-sheet.right { right: 3%; }
+  .page2 .center-cover { left: 33%; top: 11%; width: 34%; height: 74%; }
+  .page2 .center-cover .metas { font-size: 7.2cqw; }
+  .page2 .center-cover .con { font-size: 4.8cqw; }
+  .page2 .center-cover .intencion { top: 34%; font-size: 9cqw; }
+  .page3 h2 { font-size: clamp(19px, 3.4vw, 28px); }
+  .page3 .print-head { font-size: clamp(15px, 2.4vw, 21px); }
+  .page3 .print-head small { font-size: 8px; }
+  .page3 .planner-brand .monthly, .page3 .planner-brand .planner-word { font-size: clamp(17px, 3vw, 23px); }
+  .page3 .reward-captions { top: 74%; }
+  .page4 .purchase-card { left: 18%; top: 6%; width: 64%; height: 88%; padding: 3% 5%; }
+  .page4 .summary-serif { font-size: 5.5cqw; }
+  .page4 .summary-script { font-size: 9cqw; }
+  .page4 .summary-copy { max-width: 90%; font-size: 12px; }
+  .page4 .summary-includes div { min-height: 48px; }
+  .page4 .summary-price { font-size: 40px; }
+  .page4 .checkout-button { min-height: 38px; font-size: 11px; }
+}
+</style>
+
+<style id="price-emphasis">
+.page4 .summary-price {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.5% 0 .5%;
+  padding: .34em .95em .4em;
+  border: 1px solid #e5a9c1;
+  border-radius: 999px;
+  background: linear-gradient(120deg, #fff2f8, #f5c6dc);
+  color: #6b1538;
+  font-size: clamp(29px, 8cqw, 56px);
+  line-height: 1;
+  letter-spacing: .015em;
+  box-shadow: 0 4px 14px #680b2d1f, inset 0 1px #fff9;
+  overflow: hidden;
+}
+.page4 .summary-price::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 25%, #fff9 48%, transparent 68%);
+  transform: translateX(-130%);
+  pointer-events: none;
+}
+.page4.entered .summary-price {
+  animation: price-arrive .82s .65s cubic-bezier(.2,.9,.25,1) both,
+             price-breathe 2.5s 1.5s ease-in-out 2;
+}
+.page4.entered .summary-price::after { animation: price-sheen 1s 1.08s ease-out both; }
+@keyframes price-arrive {
+  0% { opacity: 0; transform: translateY(16px) scale(.72); }
+  58% { opacity: 1; transform: translateY(-3px) scale(1.08); }
+  80% { transform: translateY(0) scale(.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes price-breathe {
+  0%, 100% { box-shadow: 0 4px 14px #680b2d1f, inset 0 1px #fff9; }
+  50% { box-shadow: 0 8px 22px #680b2d32, 0 0 0 6px #f6cfe066, inset 0 1px #fff9; }
+}
+@keyframes price-sheen { to { transform: translateX(130%); } }
+@media (max-width: 600px) and (orientation: portrait) {
+  .page4 .summary-price { font-size: clamp(30px, 7.6cqw, 36px); }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .page4 .summary-price { font-size: clamp(28px, 5cqw, 40px); }
+}
+</style>
+
+<style id="gift-title-size">
+.reward h3 {
+  font-size: 3.7cqw;
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -.035em;
+  white-space: normal;
+  text-wrap: balance;
+  -webkit-text-stroke: 0!important;
+  text-shadow: none!important;
+}
+@media (max-width: 600px) {
+  .reward h3 { font-size: clamp(15px, 3.7cqw, 19px); }
+  .reward p { font-size: clamp(8px, 1.9cqw, 10px); white-space: normal; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .reward h3 { font-size: clamp(15px, 2.2cqw, 19px); }
+}
+</style>
+</head>
+<body>
+<div class="scroll-track" aria-hidden="true"></div>
+<main class="book-stage" aria-label="Metas con Intención, cuaderno digital para planear el 2027">
+ <div class="stage-glow"></div><div class="book">
+  <section class="page page1" aria-label="Ebook digital: Metas con Intención">
+   <div class="page-face page-front">
+    <div class="top pill">EBOOK DIGITAL</div>
+    <div class="cover"><div class="cover-kicker">GUÍA PARA PLANEAR</div><div class="cover-title"><div class="title-line"><span class="metas">METAS</span><span class="con">con</span></div><span class="intencion" data-write="Intención">Intención</span></div><div class="cover-author">POR: DANIELA CÁRDENAS<span>@cardenasdani_s</span></div></div>
+    <div class="bottom-cta">TU GUÍA PARA PLANEAR EL 2027</div>
+   </div><div class="page-face page-back"></div>
+  </section>
+  <section class="page page2" aria-label="Guía práctica con dos regalos de lanzamiento">
+   <div class="page-face page-front">
+    <div class="top pill">GUÍA PRÁCTICA + 2 REGALOS</div>
+    <div class="gift-sheet left"><div class="sheet-brand">MONTHLY<em>Planner</em></div><div class="sheet-fields"><span>MES:<i></i></span><span>AÑO:<i></i></span></div><div class="calendar-head"><i>L</i><i>M</i><i>M</i><i>J</i><i>V</i><i>S</i><i>D</i></div><div class="calendar"></div><div class="mini-blocks"><div class="mini-block"><strong>METAS MENSUALES</strong><div class="mini-lines"></div></div><div class="mini-block"><strong>TOP 3 PRIORIDADES</strong><div class="mini-lines"></div></div><div class="mini-block mini-habits"><strong>HÁBITOS</strong><div class="mini-lines"></div></div></div></div>
+    <div class="gift-sheet right"><div class="sheet-brand">VISION<em>Board</em></div><div class="sheet-tiny">Pega imágenes, escribe palabras clave y tu intención</div><div class="vision-grid"><i data-icon="🧘🏻‍♀️" data-label="SALUD Y BIENESTAR"></i><i data-icon="💸" data-label="DINERO Y FINANZAS"></i><i data-icon="🎯" data-label="CARRERA O PROYECTO"></i><i data-icon="🌱" data-label="CRECIMIENTO PERSONAL"></i><i data-icon="✨" data-label="YO EN EL 2027"></i><i data-icon="💌" data-label="RELACIONES"></i><i data-icon="🧳" data-label="ESTILO DE VIDA"></i><i data-icon="🎧" data-label="MI PALABRA DEL AÑO"></i><i data-icon="🌹" data-label="MI MANTRA 2027"></i></div></div>
+    <div class="center-cover"><div class="cover-kicker">GUÍA PARA PLANEAR</div><div class="cover-title"><div class="title-line"><span class="metas">METAS</span><span class="con">con</span></div><span class="intencion">Intención</span></div><div class="cover-author">POR: DANIELA CÁRDENAS<span>@cardenasdani_s</span></div></div>
+    <div class="gift-labels"><span>REGALO 1 · PLANTILLA VISION BOARD 2027</span><span>REGALO 2 · MONTHLY PLANNER</span></div>
+   </div><div class="page-face page-back"></div>
+  </section>
+  <section class="page page3" aria-label="Detalle de los dos regalos">
+   <div class="page-face page-front">
+    <h2>Tus regalos de lanzamiento</h2>
+    <div class="printable board">
+ <div class="print-head"><small>TU AÑO · TU PLAN</small><span class="serif-title">Vision Board</span></div>
+ <div class="print-sub">Pega imágenes, escribe palabras clave y una frase de intención en cada espacio</div>
+ <div class="vision-cells">
+  <div class="vision-cell"><span class="cell-icon">🧘🏻‍♀️</span><span class="cell-label">SALUD Y BIENESTAR</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">💸</span><span class="cell-label">DINERO Y FINANZAS</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">🎯</span><span class="cell-label">CARRERA O PROYECTO</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">🌱</span><span class="cell-label">CRECIMIENTO PERSONAL</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell special"><span class="cell-icon">✨</span><span class="cell-label">YO EN EL 2027</span><span class="center-name">Yo en el 2027</span><span class="photo-hint">PEGA AQUÍ TU FOTO</span><span class="deco-star">⭐</span><span class="deco-heart">💖</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">💌</span><span class="cell-label">RELACIONES</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">🧳</span><span class="cell-label">ESTILO DE VIDA</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">🎧</span><span class="cell-label">MI PALABRA DEL AÑO</span><span class="cell-placeholder">TUS IMÁGENES AQUÍ</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+  <div class="vision-cell"><span class="cell-icon">🌹</span><span class="cell-label">MI MANTRA 2027</span><span class="mantra-phrase">Ya fue escrito</span><span class="cell-intention">Intención:</span><i class="cell-line"></i></div>
+ </div>
+ <div class="board-bottom">
+  <div class="goal-box"><div class="box-label">MI META PRINCIPAL DEL AÑO:</div><div class="goal-write"></div></div>
+  <div class="review-box"><div class="box-label">REVISIÓN TRIMESTRAL:</div><div class="review-months"><span><i></i>MARZO</span><span><i></i>SEPTIEMBRE</span><span><i></i>JUNIO</span><span><i></i>DICIEMBRE</span></div></div>
+ </div>
+</div>
+<div class="printable planner">
+ <div class="planner-brand print-head"><small>TU AÑO · TU PLAN · TU ENFOQUE</small><span class="monthly">MONTHLY</span><span class="planner-word">Planner</span></div>
+ <div class="planner-fields"><span>MES:<i></i></span><span>AÑO:<i></i></span></div>
+ <div class="month-grid"><div class="calendar-head"><i>LUNES</i><i>MARTES</i><i>MIÉRCOLES</i><i>JUEVES</i><i>VIERNES</i><i>SÁBADO</i><i>DOMINGO</i></div><div class="calendar"></div></div>
+ <div class="planner-lower">
+  <div class="goals"><div class="planner-box-title">METAS MENSUALES</div><i class="write-line"></i><i class="write-line"></i><i class="write-line"></i></div>
+  <div class="todo"><div class="planner-box-title">LISTA DE TAREAS</div><div class="task-line"><b></b><i class="write-line"></i></div><div class="task-line"><b></b><i class="write-line"></i></div><div class="task-line"><b></b><i class="write-line"></i></div><div class="task-line"><b></b><i class="write-line"></i></div><div class="task-line"><b></b><i class="write-line"></i></div><div class="task-line"><b></b><i class="write-line"></i></div></div>
+  <div class="priority"><div class="planner-box-title">TOP 3 PRIORIDADES</div><div class="priority-line">1.<i class="write-line"></i></div><div class="priority-line">2.<i class="write-line"></i></div><div class="priority-line">3.<i class="write-line"></i></div></div>
+  <div class="habits"><div class="planner-box-title">HÁBITOS</div><span></span><i class="habit-day">L</i><i class="habit-day">M</i><i class="habit-day">X</i><i class="habit-day">J</i><i class="habit-day">V</i><i class="habit-day">S</i><i class="habit-day">D</i><span class="habit-name">HÁBITO 1</span><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><span class="habit-name">HÁBITO 2</span><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><span class="habit-name">HÁBITO 3</span><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b><b class="habit-check"></b></div>
+  <div class="notes"><div class="planner-box-title">NOTAS</div><i class="write-line"></i><i class="write-line"></i><i class="write-line"></i><i class="write-line"></i></div>
+ </div>
+</div>
+<div class="reward-captions"><div class="reward"><span class="pill">REGALO 1</span><h3>Plantilla Vision Board 2027</h3><p>Tu tablero para visualizar tus metas</p></div><div class="reward"><span class="pill">REGALO 2</span><h3>Monthly Planner</h3><p>Tu calendario mensual para dar seguimiento</p></div></div>
+   </div><div class="page-face page-back"></div>
+  </section>
+<section class="page page4" aria-label="Resumen y compra de la guía">
+ <div class="page-face page-front">
+  <div class="purchase-card">
+   <span class="summary-kicker">GUÍA DIGITAL · 2027</span>
+   <div class="summary-title"><span class="summary-serif">Metas con</span><span class="summary-script">Intención</span></div>
+   <p class="summary-tagline">Tu guía para planear el 2027</p>
+   <p class="summary-copy">Un método paso a paso y un plan de 30 días para convertir tus metas en acciones.</p>
+   <div class="summary-includes"><div><b>eBook</b><span>Guía práctica</span></div><div><b>Regalo 1</b><span>Vision Board 2027</span></div><div><b>Regalo 2</b><span>Monthly Planner</span></div></div>
+   <div class="summary-price">14 EUR</div>
+   <a class="checkout-button" href="https://pay.hotmart.com/K108938660I?sck=HOTMART_PRODUCT_PAGE&amp;off=l17q0n29&amp;hotfeature=32&amp;_gl=1*1qh8lgs*_ga_GQH2V1F11Q*czE3OTczNzc1NzQkbzEkZzEkdDE3OTczNzc1ODYkajQ4JGwwJGgxMTc0MjM5Nzk.&amp;bid=1797377594406" target="_blank" rel="noopener noreferrer">Quiero mi guía ahora</a>
+   <p class="payment-note">Pago seguro con Hotmart</p>
+   <p class="summary-author">Daniela Cárdenas</p>
+  </div>
+ </div>
+ <div class="page-face page-back"></div>
+</section>
+ </div>
+</main><div class="write-mask" aria-hidden="true"></div>
+<script>
+document.querySelectorAll('[data-write]').forEach(function(node){const value=node.dataset.write;if(node.classList.contains('intencion')){node.textContent=value;node.classList.add('write-script');return;}node.textContent='';Array.from(value).forEach(function(char,i){const span=document.createElement('span');span.className='glyph'+(char===' '?' space':'');span.textContent=char;span.style.animationDelay=(.85+i*.095)+'s';node.append(span);});});
+document.querySelectorAll('.calendar').forEach(calendar=>{calendar.innerHTML=Array.from({length:35},()=>'<i></i>').join('');[...calendar.children].forEach((cell,index)=>cell.style.setProperty('--order',index))});document.querySelectorAll('.vision-grid,.vision-cells,.month-grid .calendar-head,.planner-lower').forEach(grid=>[...grid.children].forEach((cell,index)=>cell.style.setProperty('--order',index)));document.querySelectorAll('.planner-lower>div').forEach(block=>[...block.querySelectorAll('i')].forEach((line,index)=>line.style.setProperty('--line-order',index)));
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+const book=document.querySelector('.book'),pages=[...document.querySelectorAll('.page')],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,target=0,ticking=false;
+function paint(){current+= (target-current)*(reduceMotion?1:.18);let curl=0;pages.forEach((page,index)=>{const turn=Math.max(0,Math.min(1,current-index));const bend=Math.sin(turn*Math.PI);curl=Math.max(curl,bend);page.style.transform=`translateZ(${bend*18}px) rotateZ(${(index%2===0?1:-1)*bend*1.1}deg) rotateY(${-180*turn}deg)`;page.style.setProperty('--turn-shadow',String(bend*.24));const front=page.querySelector('.page-front');if(front){front.style.opacity=String(1-Math.min(1,Math.max(0,(turn-.18)/.2)));front.style.display=turn>=.38?'none':''}if(index>0)page.classList.toggle('entered',current>=index-.62&&current<=index+.48);page.style.zIndex=String(3-index)});book.style.transform=`rotateY(${-1.5-Math.min(current,3)*2.2}deg) rotateX(${curl*1.3}deg) translateY(${-curl*3}px)`;if(Math.abs(target-current)>.0007){requestAnimationFrame(paint)}else{current=target;ticking=false}}
+function syncScroll(){const range=document.documentElement.scrollHeight-innerHeight;target=range>0?Math.max(0,Math.min(1,scrollY/range))*3:0;if(!ticking){ticking=true;requestAnimationFrame(paint)}}addEventListener('scroll',syncScroll,{passive:true});addEventListener('resize',syncScroll);syncScroll();
+</script></body></html>
