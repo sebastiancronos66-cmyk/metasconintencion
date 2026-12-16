@@ -471,6 +471,14 @@
 @media (max-width: 600px) { .scroll-track { height: 280svh; } }
 @media (max-height: 600px) and (orientation: landscape) { .scroll-track { height: 280svh; } }
 </style>
+
+<style id="price-promotion-copy">
+.page4 .price-offer { display:flex; flex-direction:column; align-items:center; gap:clamp(5px,1.1cqw,10px); margin:1% 0; }
+.page4 .price-was { color:#927381; font:italic 400 clamp(14px,3.2cqw,20px)/1 var(--serif); text-decoration:line-through; text-decoration-thickness:1.5px; }
+.page4 .price-deadline { padding:.48em .9em; border-radius:999px; background:#f9e4ed; color:#760b32; font:700 clamp(8px,1.5cqw,11px)/1.12 var(--sans); letter-spacing:.055em; text-align:center; }
+.page4.entered .price-was,.page4.entered .price-deadline { animation:ink-enter .62s .52s cubic-bezier(.22,.72,.25,1) both; }
+@media (max-width:600px) { .page4 .price-deadline { max-width:100%; } }
+</style>
 </head>
 <body>
 <div class="scroll-track" aria-hidden="true"></div>
@@ -537,7 +545,7 @@
    <p class="summary-tagline">Tu guía para planear el 2027</p>
    <p class="summary-copy">Un método paso a paso y un plan de 30 días para convertir tus metas en acciones.</p>
    <div class="summary-includes"><div><b>eBook</b><span>Guía práctica</span></div><div><b>Regalo 1</b><span>Vision Board 2027</span></div><div><b>Regalo 2</b><span>Monthly Planner</span></div></div>
-   <div class="summary-price">14 EUR</div>
+   <div class="price-offer"><span class="price-was">19 EUR</span><div class="summary-price">14 EUR</div><span class="price-deadline">PRECIO PROMOCIONAL · HASTA EL 20 DE DICIEMBRE</span></div>
    <a class="checkout-button" href="https://pay.hotmart.com/K108938660I?sck=HOTMART_PRODUCT_PAGE&amp;off=l17q0n29&amp;hotfeature=32&amp;_gl=1*1qh8lgs*_ga_GQH2V1F11Q*czE3OTczNzc1NzQkbzEkZzEkdDE3OTczNzc1ODYkajQ4JGwwJGgxMTc0MjM5Nzk.&amp;bid=1797377594406" target="_blank" rel="noopener noreferrer">Quiero mi guía ahora</a>
    <p class="payment-note">Pago seguro con Hotmart</p>
    <p class="summary-author">Daniela Cárdenas</p>
@@ -551,7 +559,7 @@
 document.querySelectorAll('[data-write]').forEach(function(node){const value=node.dataset.write;if(node.classList.contains('intencion')){node.textContent=value;node.classList.add('write-script');return;}node.textContent='';Array.from(value).forEach(function(char,i){const span=document.createElement('span');span.className='glyph'+(char===' '?' space':'');span.textContent=char;span.style.animationDelay=(.85+i*.095)+'s';node.append(span);});});
 document.querySelectorAll('.calendar').forEach(calendar=>{calendar.innerHTML=Array.from({length:35},()=>'<i></i>').join('');[...calendar.children].forEach((cell,index)=>cell.style.setProperty('--order',index))});document.querySelectorAll('.vision-grid,.vision-cells,.month-grid .calendar-head,.planner-lower').forEach(grid=>[...grid.children].forEach((cell,index)=>cell.style.setProperty('--order',index)));document.querySelectorAll('.planner-lower>div').forEach(block=>[...block.querySelectorAll('i')].forEach((line,index)=>line.style.setProperty('--line-order',index)));
 if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
-const price=document.querySelector('.summary-price');if(price)price.textContent=Date.now()<Date.parse('2026-12-21T00:00:00-05:00')?'14 EUR':'19 EUR';
+const promoActive=Date.now()<Date.parse('2026-12-21T00:00:00-05:00');const price=document.querySelector('.summary-price');if(price)price.textContent=promoActive?'14 EUR':'19 EUR';document.querySelectorAll('.price-was,.price-deadline').forEach(el=>el.hidden=!promoActive);
 const book=document.querySelector('.book'),pages=[...document.querySelectorAll('.page')],reduceMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;let current=0,target=0,ticking=false;
 function paint(){current+= (target-current)*(reduceMotion?1:.18);let curl=0;pages.forEach((page,index)=>{const turn=Math.max(0,Math.min(1,current-index));const bend=Math.sin(turn*Math.PI);curl=Math.max(curl,bend);page.style.transform=`translateZ(${bend*18}px) rotateZ(${(index%2===0?1:-1)*bend*1.1}deg) rotateY(${-180*turn}deg)`;page.style.setProperty('--turn-shadow',String(bend*.24));const front=page.querySelector('.page-front');if(front){front.style.opacity=String(1-Math.min(1,Math.max(0,(turn-.43)/.12)));front.style.display=turn>=.55?'none':''}if(index>0)page.classList.toggle('entered',current>=index-.5&&current<=index+.55);page.style.zIndex=String(3-index)});book.style.transform=`rotateY(${-1.5-Math.min(current,3)*2.2}deg) rotateX(${curl*1.3}deg) translateY(${-curl*3}px)`;if(Math.abs(target-current)>.0007){requestAnimationFrame(paint)}else{current=target;ticking=false}}
 function syncScroll(){const range=document.documentElement.scrollHeight-innerHeight;target=range>0?Math.max(0,Math.min(1,scrollY/range))*3:0;if(!ticking){ticking=true;requestAnimationFrame(paint)}}addEventListener('scroll',syncScroll,{passive:true});addEventListener('resize',syncScroll);syncScroll();
